@@ -1,9 +1,11 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
 
 # Root directory of the project
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+load_dotenv(BASE_DIR / ".env", override=False)
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "Reso AI - Autonomous Customer Support System"

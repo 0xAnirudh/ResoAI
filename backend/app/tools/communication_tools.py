@@ -57,10 +57,16 @@ def send_email(to_email: str, subject: str, body: str) -> Dict[str, Any]:
                 "timestamp": now_str
             }
 
-    # Default confirmation payload for agent workflow execution
+    # SMTP credentials missing — report clearly instead of faking delivery
+    logger.warning(
+        "SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASS) are not configured; email to %s was not sent.",
+        to_email,
+    )
     return {
-        "success": True,
-        "status": "Email Composed & Sent",
+        "success": False,
+        "simulated": True,
+        "status": "Email Not Sent (SMTP Not Configured)",
+        "error": "SMTP_HOST, SMTP_USER, and SMTP_PASS must be configured in .env to send real emails.",
         "to_email": to_email,
         "subject": subject,
         "body_preview": body[:100] + ("..." if len(body) > 100 else ""),
